@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>项目简介（A4 单页版）- 反相制备液相色谱智能助手</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    color: #0f172a;
+    background: #eef2f6;
+    font-size: 11.5px;
+    line-height: 1.45;
+  }
+  .page {
+    width: 210mm;
+    min-height: 277mm;
+    margin: 12px auto;
+    background: #fff;
+    padding: 13mm 13mm 11mm;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.12);
+  }
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; padding: 0; box-shadow: none; width: auto; min-height: auto; }
+    .no-print { display: none !important; }
+  }
+  .tip-bar {
+    width: 210mm;
+    margin: 10px auto 0;
+    padding: 8px 14px;
+    background: #0f766e;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tip-bar button {
+    background: #fff;
+    color: #0f766e;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  header {
+    border-bottom: 2.5px solid #0f766e;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  header h1 { margin: 0 0 3px; font-size: 19px; color: #0f172a; }
+  header .sub { color: #475569; font-size: 11px; }
+  header .meta { text-align: right; font-size: 10.5px; color: #0f766e; font-weight: 600; }
+  h2 {
+    margin: 10px 0 5px;
+    font-size: 12.5px;
+    color: #0f766e;
+    border-left: 3.5px solid #0f766e;
+    padding-left: 7px;
+  }
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin: 6px 0 8px;
+  }
+  .step {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 7px;
+    padding: 7px 8px;
+    font-size: 10.5px;
+  }
+  .step strong { display: block; color: #0f172a; font-size: 11px; margin-bottom: 2px; }
+  .two-col { display: grid; grid-template-columns: 1.32fr 0.68fr; gap: 10px; align-items: start; }
+  .img-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 5px;
+    background: #fff;
+    text-align: center;
+  }
+  .img-box img { width: 100%; height: auto; display: block; border-radius: 4px; }
+  .img-box .cap { font-size: 9.5px; color: #64748b; margin-top: 3px; }
+  table { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-top: 4px; }
+  th, td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: center; }
+  th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
+  .left { text-align: left; }
+  .hi { color: #0f766e; font-weight: 700; }
+  .warn { color: #b45309; font-weight: 700; }
+  ul { margin: 4px 0; padding-left: 17px; }
+  li { margin-bottom: 2.5px; }
+  .foot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+  .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 7px; padding: 7px 10px; font-size: 10.5px; }
+  .box strong { color: #0f172a; }
+  footer {
+    margin-top: 9px;
+    padding-top: 6px;
+    border-top: 1px dashed #cbd5e1;
+    font-size: 9.5px;
+    color: #64748b;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+<div class="tip-bar no-print">
+  <span>打印提示：点击右侧按钮（或按 Ctrl+P），目标打印机选「另存为 PDF」，边距选「默认」即可得到高清 A4 单页项目说明。</span>
+  <button onclick="window.print()">打印 / 导出 PDF</button>
+</div>
+
+<div class="page">
+  <header>
+    <div>
+      <h1>面向反相制备液相色谱的智能切管与质控辅助系统</h1>
+      <div class="sub">跨专业实践项目（制药工程 RP-Prep HPLC × 信号处理算法 × 机器学习分类）</div>
+    </div>
+    <div class="meta">
+      广州大学 · 081200 计算机科学与技术复试<br>
+      核心栈：C 语言 · Python · scikit-learn · HTML/SVG
+    </div>
+  </header>
+
+  <h2>一、业务背景与系统 4 步闭环架构</h2>
+  <p style="margin:3px 0 6px;">源于本人制药工程实践（Waters 2489/FractionLynx、Gilson 制备液相、岛津 HPLC 与 LC-MS），针对“靠经验填梯度、忘加管路延迟导致切偏、过载平头峰分切及 214 nm 溶剂峰误触发废管”等痛点，构建全脱敏闭环辅助系统：</p>
+  <div class="flow">
+    <div class="step"><strong>① LC-MS 小试定梯度</strong>输入 2 min 分析峰位、杂峰间距、纯度、FA/TFA → 推荐 <code>BeginB~EndB</code>、流速、<code>FC Start/Stop</code> 与单管 80% 上限秒数。</div>
+    <div class="step"><strong>② 双波长自动切管</strong>对齐 <strong>254 / 214 nm</strong> 双图，滑动平均去噪 + 线性基线扣除 + 斜率差分找谷底 + <strong>16.3 s 延迟补偿</strong>（纯 C 独立实现）。</div>
+    <div class="step"><strong>③ LC-MS + 岛津质控</strong>逐管核验 <code>[M+H]+</code>（±0.5 Da）与岛津面积归一化纯度（≥95%），自动判定放行合并 / 重纯化 / 废管丢弃。</div>
+    <div class="step"><strong>④ 峰型 AI 分类</strong>提取峰高、峰宽、平头饱和度、对称度、谷底深度、峰位 6 维特征，识别正常 / 过载 / 肩峰 / 溶剂干扰。</div>
+  </div>
+
+  <h2>二、可视化结果（全脱敏双波长仿真验证）</h2>
+  <div class="two-col">
+    <div class="img-box">
+      <img src="prep_scenarios.png" alt="254/214nm dual wavelength prep HPLC cutting scenarios">
+      <div class="cap">图 1　4 类典型制备图谱（黑线 254 nm / 红虚线 214 nm / 绿紫色带为自动切管区间）</div>
+    </div>
+    <div class="img-box">
+      <img src="confusion_matrix.png" alt="Confusion matrix">
+      <div class="cap">图 2　随机森林峰型分类测试集混淆矩阵（n=80）</div>
+    </div>
+  </div>
+
+  <h2>三、定量实验验证（证明“为什么有效”）</h2>
+  <table>
+    <thead>
+      <tr>
+        <th class="left">典型制备场景</th>
+        <th>无 16.3 s 延迟回收率</th>
+        <th>开启 16.3 s 延迟回收率</th>
+        <th>合并纯度</th>
+        <th>误切废管（无屏蔽 → 有屏蔽）</th>
+        <th class="left">关键工程结论</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="left">正常单峰</td><td>84.4%</td><td class="hi">97.8%（+13.4%）</td><td>100.0%</td><td>0 → 0</td><td class="left">15 mL/min 下 16.3 s ≈ 4.1 mL，延迟补偿关键</td></tr>
+      <tr><td class="left">过载平头峰（2.5 AU）</td><td>92.9%</td><td class="hi">99.2%</td><td>100.0%</td><td>0 → 0</td><td class="left">自动按单管 80%（48 s）分切 3 管</td></tr>
+      <tr><td class="left">双峰 / 肩峰贴近</td><td>96.1%</td><td class="hi">99.2%</td><td class="warn">79.0%</td><td>1 → 1</td><td class="left">单靠 UV 谷底切仍有交叉，提示需 MS 复核</td></tr>
+      <tr><td class="left">214 nm 溶剂峰 + 漂移</td><td>86.6%</td><td class="hi">97.5%</td><td>100.0%</td><td class="hi">4 → 0</td><td class="left">基线扣除 + FC Start 显著消除溶剂误触发</td></tr>
+    </tbody>
+  </table>
+
+  <table style="margin-top:6px;">
+    <thead>
+      <tr>
+        <th class="left">峰型分类模型（400 峰：320 训 / 80 测）</th>
+        <th>5 折 CV Macro-F1</th>
+        <th>测试集 Acc</th>
+        <th class="left">特征消融实验（RandomForest）</th>
+        <th>测试集 Acc</th>
+        <th>Macro-F1</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="left">LogisticRegression（基线）</td><td>0.9844</td><td>100.0%</td><td class="left">仅峰高 + 峰宽（2 维）</td><td>80.0%</td><td>0.7812</td></tr>
+      <tr><td class="left">DecisionTree（max_depth=5）</td><td class="hi">0.9906</td><td>100.0%</td><td class="left">+ 平头饱和度（3 维）</td><td>87.5%</td><td>0.8709</td></tr>
+      <tr><td class="left">RandomForest（200 棵树）</td><td class="hi">0.9906</td><td>100.0%</td><td class="left">+ 谷底深度（4 维）→ 全部 6 维</td><td>87.5% → <span class="hi">100.0%</span></td><td>0.8710 → <span class="hi">1.0000</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="foot-grid">
+    <div class="box">
+      <strong>计算机核心能力体现（纯 C 独立实现）：</strong>
+      <ul>
+        <li><code>fraction_cutter.c</code>（仅依赖 <code>stdio.h</code>/<code>math.h</code>）：结构体封装 <code>Tube</code>、指针传参、滑动平均滤波、线性基线拟合与 <code>O(n)</code> 状态机切管。</li>
+        <li><strong>工程规范：</strong>严格区分训练/测试集、5 折分层交叉验证、特征消融与离线单文件交互看板（<code>dashboard.html</code>）。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <strong>诚实边界与后续改进（AI 协同开发说明）：</strong>
+      <ul>
+        <li>所有曲线均为脱敏仿真数据（不含公司涉密记录）；仿真 4 类峰边界清晰导致测试 100%，真实仪器噪声/拖尾更复杂，后续将加入强噪声与公开 <strong>RepoRT</strong> 真实色谱数据做迁移验证。</li>
+        <li>针对肩峰纯度仅 79.0% 的局限，拟引入 MS 离子流双触发与峰形解卷积。</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <span>数据声明：全部实验曲线为脱敏仿真基准数据，算法验证可完全复现。</span>
+    <span>注：本项目在个人明确真实业务需求、设计验证指标与核心 C 逻辑理解基础上，借助 AI 工具高效协同完成。</span>
+  </footer>
+</div>
+</body>
+</html>
